@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Java / Maven
+java_impl/target/
+*.class
+*.jar
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Локальные секреты и дампы БД
+.env
+*.dump
+*.bak

@@ -1,0 +1,14 @@
+erDiagram
+    STUDIO_USERS ||--o{ ASSETS : owns
+    STUDIO_USERS ||--o{ ASSET_VERSIONS : commits
+    STUDIO_USERS ||--o{ VALIDATION_RUNS : triggers
+    GAME_PROJECTS ||--o{ ASSETS : contains
+    GAME_PROJECTS ||--o{ VALIDATION_RUNS : runs_in
+    ASSET_CATEGORIES ||--o{ ASSETS : classifies
+    ASSETS ||--o{ ASSET_VERSIONS : has_versions
+    ASSETS ||--o{ ASSET_DEPENDENCIES : parent_of
+    ASSETS ||--o{ ASSET_DEPENDENCIES : dependency_for
+    VALIDATION_RUNS ||--o{ VALIDATION_ISSUES : logs
+    ASSET_VERSIONS ||--o{ VALIDATION_ISSUES : checked_for
+    VALIDATION_RUNS ||--o{ BUILD_QUEUE_TASKS : schedules
+    ASSET_VERSIONS ||--o{ BUILD_QUEUE_TASKS : queued_as

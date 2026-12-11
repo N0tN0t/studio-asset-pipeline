@@ -1,0 +1,67 @@
+classDiagram
+    class AssetValidator {
+        <<interface>>
+        +validate() List~ValidationIssue~
+    }
+    class PipelineReporter {
+        <<interface>>
+        +formatReport(ValidationReport) String
+    }
+    class GameAsset {
+        <<abstract>>
+        -String id
+        -String name
+        -String extension
+        -long fileSizeBytes
+        -String sha256Hash
+        -BuildPriority priority
+        -Set~String~ dependencies
+        +validate() List~ValidationIssue~
+        #validateSpecific()* List~ValidationIssue~
+        +getCategory()* AssetCategory
+    }
+    class TextureAsset {
+        -int width
+        -int height
+        #validateSpecific() List~ValidationIssue~
+        +getCategory() AssetCategory
+    }
+    class MeshAsset {
+        -int triangleCount
+        -int lodCount
+        #validateSpecific() List~ValidationIssue~
+        +getCategory() AssetCategory
+    }
+    class AudioAsset {
+        -int sampleRate
+        -double durationSeconds
+        #validateSpecific() List~ValidationIssue~
+        +getCategory() AssetCategory
+    }
+    class LocalizationAsset {
+        -Set~String~ locales
+        -int missingKeysCount
+        #validateSpecific() List~ValidationIssue~
+        +getCategory() AssetCategory
+    }
+    class DependencyGraphProcessor {
+        +analyze(...) GraphAnalysisResult
+        +collectAffected(...) Set~String~
+    }
+    class AssetPipelineService {
+        -DependencyGraphProcessor graphProcessor
+        +execute(...) ValidationReport
+    }
+    class ConsolePipelineReporter {
+        +formatReport(ValidationReport) String
+    }
+
+    AssetValidator <|.. GameAsset
+    GameAsset <|-- TextureAsset
+    GameAsset <|-- MeshAsset
+    GameAsset <|-- AudioAsset
+    GameAsset <|-- LocalizationAsset
+    PipelineReporter <|.. ConsolePipelineReporter
+    AssetPipelineService --> DependencyGraphProcessor
+    AssetPipelineService --> GameAsset
+    AssetPipelineService ..> ValidationReport

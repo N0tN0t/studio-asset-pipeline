@@ -1,0 +1,11 @@
+flowchart TD
+    A1(["Начало: пакет ассетов A"]) --> A2["Инициализация seen_hashes, valid, issues"]
+    A2 --> A3{"Есть следующий ассет a_i?"}
+    A3 -- "Нет" --> A9(["Возврат: valid, invalid_ids, issues"])
+    A3 -- "Да" --> A4["Проверка имени regex и размера файла"]
+    A4 --> A5["Проверка правил категории: texture/mesh/audio/loc"]
+    A5 --> A6{"sha256 есть в seen_hashes?"}
+    A6 -- "Да" --> A7["Добавить предупреждение DUPLICATE_CONTENT"]
+    A6 -- "Нет" --> A8["Сохранить sha256 в seen_hashes"]
+    A7 --> A8
+    A8 --> A3
